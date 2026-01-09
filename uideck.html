@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uideck</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+  <!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script> -->
+  <header class="bg-white">
+    <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
+      <div class="flex lg:flex-1">
+        <a href="#" class="-m-1.5 p-1.5">
+          <span class="sr-only">Your Company</span>
+          <img src="https://base-tailwind.preview.uideck.com/images/logo-light.svg" alt="" class="h-8 w-auto" />
+        </a>
+      </div>
+      <div class="flex lg:hidden">
+        <button type="button" command="show-modal" commandfor="mobile-menu"
+          class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700">
+          <span class="sr-only">Open main menu</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon"
+            aria-hidden="true" class="size-6">
+            <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <el-popover-group class="hidden lg:flex lg:gap-x-12">
+        <div class="relative">
+          <button popovertarget="desktop-menu-product"
+            class="flex items-center gap-x-1 text-sm/6 font-semibold text-gray-900">
+            Pages
+            <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true"
+              class="size-5 flex-none text-gray-400">
+              <path
+                d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                clip-rule="evenodd" fill-rule="evenodd" />
+            </svg>
+          </button>
+
+          <el-popover id="desktop-menu-product" anchor="bottom" popover
+            class="w-screen max-w-md overflow-hidden rounded-3xl bg-white shadow-lg outline-1 outline-gray-900/5 transition transition-discrete [--anchor-gap:--spacing(3)] backdrop:bg-transparent open:block data-closed:translate-y-1 data-closed:opacity-0 data-enter:duration-200 data-enter:ease-out data-leave:duration-150 data-leave:ease-in">
+            <div class="p-4">
+              <div class="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50">
+                <div class="flex-auto">
+                  <a href="#" class="block font-semibold text-gray-900">
+                    Blog Grid
+                    <span class="absolute inset-0"></span>
+                  </a>
+                </div>
+              </div>
+              <div class="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50">
+                <div class="flex-auto">
+                  <a href="#" class="block font-semibold text-gray-900">
+                    Blog Single
+                    <span class="absolute inset-0"></span>
+                  </a>
+                </div>
+              </div>
+              <div class="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50">
+                <div class="flex-auto">
+                  <a href="#" class="block font-semibold text-gray-900">
+                    SIgn In
+                    <span class="absolute inset-0"></span>
+                  </a>
+                </div>
+              </div>
+              <div class="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50">
+                <div class="flex-auto">
+                  <a href="#" class="block font-semibold text-gray-900">
+                    Sign up
+                    <span class="absolute inset-0"></span>
+                  </a>
+                </div>
+              </div>
+              <div class="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50">
+
+                <div class="flex-auto">
+                  <a href="#" class="block font-semibold text-gray-900">
+                    404
+                    <span class="absolute inset-0"></span>
+                  </a>
+
+                </div>
+              </div>
+            </div>
+          </el-popover>
+        </div>
+
+        <a href="#" class="text-sm/6 font-semibold text-gray-900">Homes</a>
+        <a href="#" class="text-sm/6 font-semibold text-gray-900">Features</a>
+        <a href="#" class="text-sm/6 font-semibold text-gray-900">Support</a>
+      </el-popover-group>
+      <div class="hidden lg:flex lg:flex-1 lg:justify-end">
+        <a href="#" class="text-sm/6 font-semibold text-gray-900">Log in <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </nav>
+    <el-dialog>
+      <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+        <div tabindex="0" class="fixed inset-0 focus:outline-none">
+          <el-dialog-panel
+            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+            <div class="flex items-center justify-between">
+              <a href="#" class="-m-1.5 p-1.5">
+                <span class="sr-only">Your Company</span>
+                <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600" alt=""
+                  class="h-8 w-auto" />
+              </a>
+              <button type="button" command="close" commandfor="mobile-menu"
+                class="-m-2.5 rounded-md p-2.5 text-gray-700">
+                <span class="sr-only">Close menu</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon"
+                  aria-hidden="true" class="size-6">
+                  <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div class="mt-6 flow-root">
+              <div class="-my-6 divide-y divide-gray-500/10">
+                <div class="space-y-2 py-6">
+                  <div class="-mx-3">
+                    <button type="button" command="--toggle" commandfor="products"
+                      class="flex w-full items-center justify-between rounded-lg py-2 pr-3.5 pl-3 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
+                      Product
+                      <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true"
+                        class="size-5 flex-none in-aria-expanded:rotate-180">
+                        <path
+                          d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                          clip-rule="evenodd" fill-rule="evenodd" />
+                      </svg>
+                    </button>
+                    <el-disclosure id="products" hidden class="mt-2 block space-y-2">
+                      <a href="#"
+                        class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50">Analytics</a>
+                      <a href="#"
+                        class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50">Engagement</a>
+                      <a href="#"
+                        class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50">Security</a>
+                      <a href="#"
+                        class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50">Integrations</a>
+                      <a href="#"
+                        class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50">Automations</a>
+                      <a href="#"
+                        class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50">Watch
+                        demo</a>
+                      <a href="#"
+                        class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50">Contact
+                        sales</a>
+                    </el-disclosure>
+                  </div>
+                </div>
+                <div class="py-6">
+                  <a href="#"
+                    class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Log
+                    in</a>
+                </div>
+              </div>
+            </div>
+          </el-dialog-panel>
+        </div>
+      </dialog>
+    </el-dialog>
+  </header>
+  <section class="t1">
+    <article>
+      <img class="float-right ..." style="margin-top: -250px;"
+        src="https://base-tailwind.preview.uideck.com/images/hero.png" />
+      <p class="t2"
+        style="margin-top: 150px; margin-left: 120px; font-size: 40px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+        We specialize in UI/UX,<br> Web Development, Digital<br> Marketing.<br><br><br>
+      <h1 class="f1"
+        style="font-size: 15px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin-left: 140px; margin-top: -50px;">
+        Lorem ipsum dolor sit amet, consectetur<br> adipiscing elit. Quisque fringilla magna mauris.<br> Nulla fermentum
+        viverra sem eu rhoncus<br> consequat varius nisi quis, posuere magna.</h1><br><br>
+      <h2 class="f2"
+        style="margin-left: 110px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Call us
+        (0123) 456 – 789<br>For any question or concern</h2>
+    </article>
+    <button class="bg-blue-500 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110 hover:bg-indigo-500 ..."
+      style="margin-left: 110px; margin-top: 40px; width: 180px; border-radius: 10px; height: 35px;">
+      Get Started Now
+    </button>
+  </section>
+  <section class="t3">
+    <div class="flex items-center gap-4 py-3" style="margin-top: 210px; margin-left: 100px;">
+      <img src="https://cdn-icons-png.flaticon.com/128/1077/1077114.png" class="w-10 h-10 rounded-full object-cover">
+      <div>
+        <h4 class="font-semibold text-gray-800">24/7 Support</h4>
+        <p class="text-sm text-gray-500">Lorem ipsum dolor sit amet conse adipiscing elit.</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 py-3" style="margin-left: 500px; margin-top: -60px;">
+      <img src="https://cdn-icons-png.flaticon.com/128/814/814587.png" class="w-10 h-10 rounded-full object-cover">
+      <div>
+        <h4 class="font-semibold text-gray-800">Take Ownership</h4>
+        <p class="text-sm text-gray-500">Lorem ipsum dolor sit amet conse adipiscing elit.</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 py-3" style="margin-left: 900px; margin-top: -70px;">
+      <img src="https://cdn-icons-png.flaticon.com/128/2058/2058768.png" class="w-10 h-10 rounded-full object-cover">
+      <div>
+        <h4 class="font-semibold text-gray-800">Take Ownership</h4>
+        <p class="text-sm text-gray-500">Lorem ipsum dolor sit amet conse adipiscing elit.</p>
+      </div>
+    </div>
+  </section>
+  <section class="f4" style="margin-top: 170px; height: 800px;">
+    <div class="g1">
+      <img src="https://base-tailwind.preview.uideck.com/images/about-01.png" alt="Random image">
+      <img src="https://base-tailwind.preview.uideck.com/images/about-02.png" alt="Random Image"
+        style="margin-top: 60px; height:280px; width: 280px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/about-03.png" alt="Random image"
+        style="margin-left: 330px; height: 380px; margin-top: -550px;">
+    </div>
+    <div class="g2">
+      <h1 class="t4" style="margin-left: 680px; margin-top: -400px; color: blue; font-size: 20px;">Why Choose Us</h1>
+      <p class="k1" style="margin-left: 670px; font-size: 50px; margin-top: 20px;">We Make Our customers<br> happy by
+        giving Best<br> services.</p>
+      <p class="k2" style="margin-left: 670px; margin-top: 30px; color: brown;">It is a long established fact that a
+        reader will be distracted by the<br> readable content of a page when looking at its layout. The point of
+        using<br> Lorem Ipsum</p>
+    </div>
+
+    <div class="flex items-center gap-4 cursor-pointer group" style="margin-left: 666px; margin-top: 50px;">
+      <!-- Play Button -->
+      <div class="relative flex items-center justify-center w-24 h-24 rounded-full bg-blue-100">
+
+        <!-- Pulse animation -->
+        <span class="absolute inline-flex h-full w-full rounded-full bg-blue-200 opacity-75 animate-ping"></span>
+
+        <!-- Inner circle -->
+        <div class="relative flex items-center justify-center w-14 h-14 rounded-full bg-blue-500
+                transition-transform duration-300 group-hover:scale-110">
+
+          <!-- Play icon -->
+          <div class="ml-1 w-0 h-0 
+                  border-t-[8px] border-t-transparent
+                  border-b-[8px] border-b-transparent
+                  border-l-[14px] border-l-white">
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <span class="text-gray-700 font-semibold tracking-wide
+               group-hover:text-blue-600 transition-colors duration-300">
+        SEE HOW WE WORK
+      </span>
+    </div>
+  </section>
+  <section class="sec1" style="height: 1900px; width: 100%;">
+    <div class="i1">
+      <img src="https://base-tailwind.preview.uideck.com/images/shape-08.svg" alt="Random Image"
+        style="background-color: rgb(214, 243, 248); height: 600px;">
+      <h1 class="p1"
+        style="margin-top: -490px; margin-left: 450px; font-size: 40px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+        Meet With Our Creative
+        <pre class="y1"
+          style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">     Dedicated Team</pre>
+      </h1>
+      <img src="circle (1).png" alt="Random image" style="width: 60px; margin-left: 310px; margin-top: -160px;">
+      <img class="animate-spin [animation-duration:10s] [animation-timing-function:linear]" src="triangle.png"
+        alt="Shape" style="margin-left: 1100px;">
+      <p class="t2"
+        style="margin-left: 380px; margin-top: 60px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor eros.
+      <pre class="y2"
+        style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">                                                                                                   Donec vitae tortor lacus. Phasellus aliquam ante in maximus.</pre>
+      </p>
+    </div>
+    <div class="k3" style="display: flex;">
+      <img src="https://base-tailwind.preview.uideck.com/images/team-01.png" alt="Random Image"
+        style="margin-left: 90px; height: 320px; margin-top: 90px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/team-02.png" alt="Random Image"
+        style="height:320px; margin-top:90px; margin-left: 90px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/team-03.png" alt="Random Image"
+        style="height:320px; margin-top:90px; margin-left: 90px;">
+    </div>
+    <div class="k4" style="display: flex;">
+      <h1 class="o1" style="margin-left: 150px; font-size: 20px; text-align: center;">Olivia Andrium<br>Product Manager
+      </h1>
+      <h1 class="o2" style="margin-left: 260px; font-size: 20px; text-align: center;">Jemse Kemorun<br>Product Designer
+      </h1>
+      <h1 class="o3" style="margin-left: 260px; font-size: 20px; text-align: center;">Avi Pestarica<br>Web designer</h1>
+    </div>
+  </section>
+  <section class="sec2" style="height: 400px; width: 100%;">
+    <div class="r1">
+      <p class="f5"
+        style="margin-top: -1000px; margin-left: -30px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size: 40px; text-align: center;">
+        We Offer The Best Quality<br> Service for You</p>
+      <p class="f6" style="text-align: center; margin-top: 10px; color: rgb(40, 9, 216);">Lorem ipsum dolor sit amet,
+        consectetur adipiscing elit. In convallis tortor eros.<br> Donec vitae tortor lacus. Phasellus aliquam ante in
+        maximus.</p>
+    </div>
+    <div class="l1">
+      <img src="https://cdn-icons-png.flaticon.com/128/893/893201.png" alt="Random Image"
+        style="width: 50px; height: 40px; margin-left: 150px; margin-top: 100px; display: flex;">
+      <h1 class="t5" style="margin-left: 130px; margin-top: 30px; font-size: 20px;">Crafted For Startup</h1>
+      <p class="t6" style="margin-left: 130px; margin-top: 20px;">Lorem ipsum dolor sit amet,<br> consectetur adipiscing
+        elit. In convallis<br> tortor</p>
+      <img src="https://cdn-icons-png.flaticon.com/128/4007/4007855.png" alt="Random Image"
+        style="width: 50px; height: 40px; margin-left: 650px; margin-top: -190px;">
+      <h1 class="f7" style="font-size: 20px; margin-left: 590px; margin-top: 30px;">High-quality Design</h1>
+      <p class="f8" style="margin-left: 580px; margin-top: 20px;">Lorem ipsum dolor sit amet,<br> consectetur adipiscing
+        elit. In convallis<br> tortor.</p>
+      <img src="https://cdn-icons-png.flaticon.com/128/6711/6711876.png" alt="Random Image"
+        style="border-image-width: 50px; height: 40px; margin-left: 1100px; margin-top:-190px;">
+      <h1 class="o4" style="font-size: 20px; margin-left: 1000px; margin-top: 30px;">All Essential Sections</h1>
+      <p class="o5" style="margin-left: 990px; margin-top: 10px;">Lorem ipsum dolor sit amet,<br> consectetur adipiscing
+        elit. In convallis<br> tortor.</p>
+    </div>
+    <div class="l2">
+      <img src="https://cdn-icons-png.flaticon.com/128/4399/4399641.png" alt="Random Image"
+        style="width: 50px; height: 40px; margin-left: 150px; margin-top: 100px; display: flex;">
+      <h1 class="t5" style="margin-left: 130px; margin-top: 30px; font-size: 20px;">Speed Optimized</h1>
+      <p class="t6" style="margin-left: 130px; margin-top: 20px;">Lorem ipsum dolor sit amet,<br> consectetur adipiscing
+        elit. In convallis<br> tortor</p>
+      <img src="https://cdn-icons-png.flaticon.com/128/4007/4007855.png" alt="Random Image"
+        style="width: 50px; height: 40px; margin-left: 650px; margin-top: -190px;">
+      <h1 class="f7" style="font-size: 20px; margin-left: 590px; margin-top: 30px;">Fully Customizable</h1>
+      <p class="f8" style="margin-left: 580px; margin-top: 20px;">Lorem ipsum dolor sit amet,<br> consectetur adipiscing
+        elit. In convallis<br> tortor.</p>
+      <img src="https://cdn-icons-png.flaticon.com/128/6711/6711876.png" alt="Random Image"
+        style="border-image-width: 50px; height: 40px; margin-left: 1100px; margin-top:-190px;">
+      <h1 class="o4" style="font-size: 20px; margin-left: 1000px; margin-top: 30px;">Regular Updates</h1>
+      <p class="o5" style="margin-left: 990px; margin-top: 10px;">Lorem ipsum dolor sit amet,<br> consectetur adipiscing
+        elit. In convallis<br> tortor.</p>
+    </div>
+  </section>
+  <section class="sec3" style="width: 100%; height: 900px; margin-top: 500px;">
+    <div class="i2">
+      <img src="https://base-tailwind.preview.uideck.com/images/shape-08.svg" alt="Random Image"
+        style="background-color: rgb(214, 243, 248); height: 1000px; margin-top: -100px;">
+      <h1 class="p2"
+        style="margin-top: -860px; margin-left: -10px; font-size: 40px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; text-align: center;">
+        We Offer Great Affordable<br> Premium Prices.</h1>
+      <img src="half-circle.png" alt="Random image"
+        style="width: 90px; margin-left: 310px; margin-top: -160px; height: 90px;">
+      <img src="water-waves.png" alt="Shape" style="margin-left: 950px; margin-top: 90px;">
+      <p class="t7"
+        style="margin-left: 380px; margin-top: -50px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor eros.
+      <pre class="y2"
+        style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">                                                                                                   Donec vitae tortor lacus. Phasellus aliquam ante in maximus.</pre>
+      </p>
+    </div>
+    <div class="l3" style="display: flex;">
+      <p class="h5"
+        style="margin-left: 550px; margin-top: 40px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+        Bill Monthly</p>
+      <label class="relative inline-block w-[62px] h-[35px] cursor-pointer"
+        style="margin-top: 30px; margin-left: 50px;"><input type="checkbox" class="peer opacity-0 w-0 h-0"><span
+          class="absolute inset-0 bg-white border border-gray-300 rounded-full transition-all duration-300 peer-checked:bg-blue-400 peer-checked:border-transparent"></span><span
+          class="absolute left-[2px] top-[2px] w-[30px] h-[30px] bg-white rounded-full shadow-md transition-transform duration-300 peer-checked:translate-x-[24px]"></span></label>
+
+      <p class="h4"
+        style="margin-left: 50px; margin-top: 40px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+        Bill Annually</p>
+    </div>
+    <div class="l4" style="display: flex;">
+      <div class="v1"
+        style="background-color: white; height: 500px; width: 300px; margin-left: 50px; margin-top: 80px;">
+        <h1 style="text-align: center; padding-top: 20px; font-size: 25px;">Starter</h1>
+        <p
+          style="font-size: 25px; text-align: center; margin-top: 20px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+          $29/per month</p>
+        <p style="padding-left: 65px;">No credit card required</p>
+        <button
+          style="background-color: rgb(224, 141, 155); border-radius: 6px; margin-left: 90px; margin-top: 20px; text-decoration: inherit; width: 100px; height: 30px; margin-top: 30px;">Try
+          For Free</button>
+        <p style="text-align: center; margin-top: 40px; color: rgb(205, 163, 245);">400 GB Storaget</p>
+        <p style="text-align: center; margin-top: 20px;color: rgb(205, 163, 245);">Unlimited Photos & Videos</p>
+        <p style="text-align: center; margin-top: 20px;color: rgb(205, 163, 245);">Exclusive Support</p>
+        <p
+          style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; margin-top: 40px; margin-left: 70px; font-size: 20px;">
+          7-Day Free Trail</p>
+      </div>
+
+      <div class="v2"
+        style="background-color: white; height: 500px; width: 300px; margin-left: 160px; margin-top: 80px;">
+        <h1 style="text-align: center; padding-top: 20px; font-size: 25px;">Growth Plan</h1>
+        <p
+          style="font-size: 25px; text-align: center; margin-top: 20px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+          $59/per month</p>
+        <p style="padding-left: 65px;">No credit card required</p>
+        <button
+          style="background-color: rgb(224, 141, 155); border-radius: 6px; margin-left: 90px; margin-top: 20px; text-decoration: inherit; width: 100px; height: 30px;">Try
+          For Free</button>
+        <p style="text-align: center; margin-top: 40px; color: rgb(205, 163, 245);">400 GB Storaget</p>
+        <p style="text-align: center; margin-top: 20px;color: rgb(205, 163, 245);">Unlimited Photos & Videos</p>
+        <p style="text-align: center; margin-top: 20px;color: rgb(205, 163, 245);">Exclusive Support</p>
+        <p
+          style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; margin-top: 40px; margin-left: 70px; font-size: 20px;">
+          7-Day Free Trail</p>
+      </div>
+
+      <div class="v3"
+        style="background-color: white; height: 500px; width: 300px; margin-left: 140px; margin-top: 80px;">
+        <h1 style="text-align: center; padding-top: 20px; font-size: 25px;">Business Plan</h1>
+        <p
+          style="font-size: 25px; text-align: center; margin-top: 20px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+          $139/per month</p>
+        <p style="padding-left: 65px;">No credit card required</p>
+        <button
+          style="background-color: rgb(224, 141, 155); border-radius: 6px; margin-left: 90px; margin-top: 20px; text-decoration: inherit; width: 100px; height: 30px;">Try
+          For Free</button>
+        <p style="text-align: center; margin-top: 40px; color: rgb(205, 163, 245);">400 GB Storaget</p>
+        <p style="text-align: center; margin-top: 20px;color: rgb(205, 163, 245);">Unlimited Photos & Videos</p>
+        <p style="text-align: center; margin-top: 20px;color: rgb(205, 163, 245);">Exclusive Support</p>
+        <p
+          style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; margin-top: 40px; margin-left: 70px; font-size: 20px;">
+          7-Day Free Trail</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec4" style="width: 100%; height: 1000px;">
+    <div class="g3">
+      <p class="f9"
+        style="margin-top: 230px; margin-left: -30px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size: 40px; text-align: center;">
+        We Offer Great Affordable<br>Premium Prices</p>
+      <p class="f10" style="text-align: center; margin-top: 10px; color: rgb(131, 127, 155);">It is a long established
+        fact that a reader will be distracted by the readable content<br> of a page when looking at its layout. The
+        point of using</p>
+    </div>
+    <div class="r2" style="margin-top: 50px; margin-left: 220px;">
+      <button
+        style="background-color: rgb(78, 78, 243); border-radius: 10px; margin-left: 90px;  width: 100px; height: 30px;">All</button>
+      <button
+        style="background-color: rgb(78, 78, 243); border-radius: 10px; margin-left: 90px;  width: 150px; height: 30px;">Branding
+        Strategy</button>
+      <button
+        style="background-color: rgb(78, 78, 243); border-radius: 10px; margin-left: 90px;  width: 150px; height: 30px;">Digital
+        Experiences</button>
+      <button
+        style="background-color: rgb(78, 78, 243); border-radius: 10px; margin-left: 90px;  width: 100px; height: 30px;">Ecommerce</button>
+    </div>
+    <div class="r3">
+      <img src="https://base-tailwind.preview.uideck.com/images/project-01.png" alt="Random image"
+        style="margin-top: 50px; display: flex; margin-left: 10px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/project-02.png" alt="Random Image"
+        style="margin-left: 500px; margin-top: -320px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/project-04.png" alt="Random Image"
+        style="margin-left: 990px; margin-top: -320px; width: 350px; height: 700px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/project-03.png" alt="Random Image"
+        style="margin-left: 30px; margin-top: -320px;">
+    </div>
+  </section>
+  <section class="sec5" style="width: 100%; height: 800px; margin-top: 1100px;">
+    <div class="y3">
+      <p class="f5"
+        style="margin-top: -1000px; margin-left: -30px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size: 40px; text-align: center;">
+        Client’s Testimonials</p>
+      <p class="f6" style="text-align: center; margin-top: 10px; color: rgb(206, 63, 175);">It is a long established
+        fact that a reader will be distracted by the readable content<br> of a page when looking at its layout. The
+        point of using.</p>
+      <img src="https://base-tailwind.preview.uideck.com/images/testimonial.png" alt="Random Image"
+        style="margin-top: 100px; margin-left: 100px;">
+      <h1 style="color: black; font-size: 30px; margin-left: 500px; margin-top: -240px;">Lorem ipsum dolor sit
+        amet,consectetur adipiscing elit.In<br>dolor diam,feugiat quis enim sed,ullamcorper semper<br>ligula.Mauris
+        consequat justo volutput.</h1>
+      <p style="margin-left: 490px; font-size: 20px; margin-top: 50px; color: blueviolet;">Devid Smith </p>
+      <p style="margin-left: 490px; color: rgb(13, 110, 110);">Founder @democompany</p>
+      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-02.svg" alt="Random Image"
+        style="margin-left: 1100px; margin-top: -50px;">
+      <button
+        class="w-12 h-12 flex items-center justify-center rounded-full border border-gray-400 text-gray-600 hover:bg-blue-500 transition"
+        style="margin-top: 90px; margin-left: 590px;">
+        ←
+      </button>
+
+      <!-- Right Button -->
+      <button
+        class="w-12 h-12 flex items-center justify-center rounded-full border border-gray-400 text-gray-600 hover:bg-blue-500 transition"
+        style="margin-top: -49px; margin-left: 660px;">
+        →
+      </button>
+    </div>
+  </section>
+  <section class="sec6" style="height: 1900px; width: 100%;">
+    <div class="k5">
+      <img src="https://base-tailwind.preview.uideck.com/images/shape-08.svg" alt="Random Image"
+        style="background-color: rgb(214, 243, 248); height: 300px; width: 100%;">
+      <img src="circle (1).png" alt="Random image" style="width: 60px; margin-left: 350px; margin-top: -290px;">
+      <img class="animate-spin [animation-duration:10s] [animation-timing-function:linear]" src="triangle.png"
+        alt="Shape" style="margin-left: 30px;margin-top: 150px;">
+      <img src="half-circle.png" alt="Random image"
+        style="width: 90px; margin-left: 1250px; margin-top: -280px; height: 90px;">
+      <h1 style="font-size: 50px; margin-left: 150px ;">785</h1>
+      <p style="margin-left: 130px; font-size: 20px; color: rgb(233, 98, 75);">Global Brands</p>
+      <h1 style="font-size: 50px; margin-left: 430px ; margin-top: -100px;">533</h1>
+      <p style="margin-left: 410px; font-size: 20px; color: rgb(233, 98, 75);">Happy Clients</p>
+      <h1 style="font-size: 50px; margin-left: 730px ; margin-top: -110px;">865</h1>
+      <p style="margin-left: 710px; font-size: 20px; color: rgb(233, 98, 75);">Winning Awards</p>
+      <h1 style="font-size: 50px; margin-left: 1030px ; margin-top: -100px;">346</h1>
+      <p style="margin-left: 1010px; font-size: 20px; color: rgb(233, 98, 75);">Happy Clients</p>
+    </div>
+  </section>
+  <section class="sec7" style="width: 100%; height: 300px; margin-top: -1540px;">
+    <h1
+      style="margin-left: 500px; margin-top: 40px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size: 40px;">
+      Trusted By Global Brands</h1>
+    <p style="margin-left: 100px; text-align: center; margin-top: 30px; color: rgba(253, 186, 2, 0.842);">It is a long
+      established fact that a reader will be distracted by the readable content<br> of a page when looking at its
+      layout. The point of using</p>
+    <div class="y4">
+      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-01.svg" alt="Random Image"
+        style="margin-top: 50px; margin-left: 40px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-02.svg" alt="Random Image"
+        style="margin-left: 280px; margin-top: -30px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-03.svg" alt="Random image"
+        style="margin-left: 540px; margin-top: -20px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-04.svg" alt="Random Image"
+        style="margin-left: 780px; margin-top: -30px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-05.svg" alt="Random Image"
+        style="margin-left: 980px; margin-top: -30px;">
+      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-06.svg" alt="Random Image"
+        style="margin-left: 1200px; margin-top: -20px;">
+    </div>
+  </section>
+
+  <section class="sec8" style="width: 100%; height: 400px;">
+    <div class="y5">
+      <h1
+        style="font-size: 30px; margin-left: 510px; margin-top: 90px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+        Latest Blogs & News</h1>
+      <p style="text-align: center; margin-top: 30px; color: rgb(46, 50, 235);">It is a long established fact that a
+        reader will be distracted by the readable content<br> of a page when looking at its layout. The point of using
+      </p>
+    </div>
+    <div class="d1" style="display: flex;">
+      <div class="y6">
+        <img src="https://base-tailwind.preview.uideck.com/images/blog-01.png" alt="Random Image"
+          style="margin-top: 100px; margin-left: 40px;">
+        <img src="https://base-tailwind.preview.uideck.com/images/icon-man.svg" alt="Random Image"
+          style="margin-left: 80px; margin-top: 20px;">
+        <p style="margin-left: 110px; margin-top: -20px;">Musharof Chy</p>
+        <img src="	https://base-tailwind.preview.uideck.com/images/icon-calender.svg" alt="Random image"
+          style="margin-left: 240px; margin-top: -20px;">
+        <p style="margin-left: 270px; margin-top: -20px;">25 Dec,2025</p>
+        <p style="font-size: 20px; margin-left: 90px; margin-top: 20px;">Free Advertising for your<br> online business
+        </p>
+      </div>
+      <div class="y7">
+        <img src="https://base-tailwind.preview.uideck.com/images/blog-02.png" alt="Random Image"
+          style="margin-top: 100px; margin-left: 40px;">
+        <img src="https://base-tailwind.preview.uideck.com/images/icon-man.svg" alt="Random Image"
+          style="margin-left: 80px; margin-top: 20px;">
+        <p style="margin-left: 110px; margin-top: -20px;">Musharof Chy</p>
+        <img src="	https://base-tailwind.preview.uideck.com/images/icon-calender.svg" alt="Random image"
+          style="margin-left: 240px; margin-top: -20px;">
+        <p style="margin-left: 270px; margin-top: -20px;">25 Dec,2025</p>
+        <p style="font-size: 20px; margin-left: 90px; margin-top: 20px;">9 Simple Ways to improve<br> your design skills
+        </p>
+      </div>
+      <div class="y8">
+        <img src="https://base-tailwind.preview.uideck.com/images/blog-03.png" alt="Random Image"
+          style="margin-top: 100px; margin-left: 40px;">
+        <img src="https://base-tailwind.preview.uideck.com/images/icon-man.svg" alt="Random Image"
+          style="margin-left: 80px; margin-top: 20px;">
+        <p style="margin-left: 110px; margin-top: -20px;">Musharof Chy</p>
+        <img src="	https://base-tailwind.preview.uideck.com/images/icon-calender.svg" alt="Random image"
+          style="margin-left: 240px; margin-top: -20px;">
+        <p style="margin-left: 270px; margin-top: -20px;">25 Dec,2025</p>
+        <p style="font-size: 20px; margin-left: 90px; margin-top: 20px;">9 Simple Ways to improve<br> your design skills
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec9" style="width: 100%; height: 900px; margin-top: 500px;">
+    <div class="i3">
+      <img src="https://base-tailwind.preview.uideck.com/images/shape-08.svg" alt="Random Image"
+        style="background-color: rgb(214, 243, 248); height: 1000px; margin-top: -100px;">
+      <h1 class="p3"
+        style="margin-top: -860px; margin-left: -10px; font-size: 40px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; text-align: center;">
+        Let’s Stay Connected</h1>
+      <img src="half-circle.png" alt="Random image"
+        style="width: 90px; margin-left: 310px; margin-top: -160px; height: 90px;">
+      <img src="water-waves.png" alt="Shape" style="margin-left: 950px; margin-top: 90px;">
+      <p style="text-align: center; margin-top: -70px; color: rgb(46, 50, 235);">It is a long established fact that a
+        reader will be distracted by the readable content<br> of a page when looking at its layout. The point of using
+      </p>
+    </div>
+    <div style="display: flex;">
+      <div class="g4"
+        style="background-color: white; height: 700px; width: 400px; margin-top: 30px; margin-left: 50px;">
+        <p style="font-size: 30px; padding-top: 60px; padding-left: 60px;">Email Address</p>
+        <p style="padding-left: 70px; color: rgb(153, 140, 140);">support@startup.com</p>
+
+        <p style="font-size: 30px; padding-top: 60px; padding-left: 60px;">Office Location</p>
+        <p style="padding-left: 70px; color:  rgb(153, 140, 140);">76/A, Green valle, Califonia USA.</p>
+
+        <p style="font-size: 30px; padding-top: 60px; padding-left: 60px;">Phone Number</p>
+        <p style="padding-left: 70px; color:  rgb(153, 140, 140);">+009 8754 3433 223</p>
+
+        <p style="font-size: 30px; padding-top: 60px; padding-left: 60px;">Skype Email</p>
+        <p style="padding-left: 70px; color: rgb(153, 140, 140);">examole@yourmail.com</p>
+
+        <p style="padding-left: 60px; padding-top: 50px; padding-top: 30px;">Social Media</p>
+      </div>
+      <div class=" min-h-screen bg-gray-50 flex items-center justify-center p-6"
+        style="margin-left: 100px; height: 500px; margin-top: 50px;">
+        <div class="bg-white w-full max-w-4xl rounded-xl shadow-sm p-8" style="width: 700px; height: 500px;">
+
+          <form class="space-y-6">
+            <!-- Row 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm text-gray-600 mb-2">Full name</label>
+                <input type="text" placeholder="Devid Wonder"
+                  class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-sm text-gray-600 mb-2">Email address</label>
+                <input type="email" placeholder="example@gmail.com"
+                  class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm text-gray-600 mb-2">Phone number</label>
+                <input type="text" placeholder="+009 3342 3432"
+                  class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-sm text-gray-600 mb-2">Subject</label>
+                <input type="text" placeholder="Type your subject"
+                  class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label class="block text-sm text-gray-600 mb-2">Message</label>
+              <textarea rows="5" placeholder="Message"
+                class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+
+            <!-- Button -->
+            <div class="flex justify-center">
+              <button type="submit"
+                class="bg-blue-600 text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-blue-700 transition">
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+  </section>
+  <section class="sec10" style="width: 100%; height: 200px; margin-top: 200px; background-color: rgb(54, 54, 245);">
+    <div class="y9">
+      <p style="color: white; font-size: 30px; margin-left: 150px; padding-top: 50px;">Join with 5000+ Startups<br>
+        Growing with Base.</p>
+      <p style="color: white; font-size: 10px; margin-left: 150px;">Lorem ipsum dolor sit amet, consectetur adipiscing
+        elit. Nunc quis nibh lorem. Duis sed odio lorem.<br> In a efficitur leo. Ut venenatis rhoncus</p>
+      <div style="margin-top: -80px;">
+        <button
+          style="background-color: white; width: 150px; border-radius: 10px; margin-left: 1000px; height: 40px;">Get
+          Started Now</button>
+      </div>
+    </div>
+  </section>
+  <footer class="sec11" style="width: 100%; height: 500px;">
+    <div class="t8" style="display: flex;">
+      <div class="r4">
+        <img src="https://base-tailwind.preview.uideck.com/images/logo-light.svg" alt=" Random Image"
+          style="margin-top: 80px; margin-left: 90px; size: 10px;">
+        <p style="color: rgb(167, 150, 150); margin-left: 100px;">Lorem ipsum dolor sit amet, consectetur<br> adipiscing
+          elit.</p>
+        <i class="fa-brands fa-facebook-f"
+          style="color: #3d3b3b; margin-left: 100px; margin-top: 20px; font-size: 20px;"></i>
+        <i class="fa-brands fa-instagram"
+          style="color: #3d3b3b; margin-top: 20px; font-size: 20px; margin-left: 10px;"></i>
+        <i class="fa-brands fa-linkedin-in" style="color: #3d3b3b; font-size: 20px; margin-left: 10px;"></i>
+        <i class="fa-brands fa-twitter" style="color: #3d3b3b; font-size: 20px; margin-left: 10px;"></i>
+
+        <div style="margin-top: -120px;">
+          <h1 style="margin-left: 490px;">Quick Lines</h1>
+          <p style="margin-left: 500px; margin-top: 20px; color:rgb(167, 150, 150);">Home</p><br>
+          <p style="margin-left: 500px; color: rgb(167, 150, 150);">Product</p><br>
+          <p style="margin-left: 500px; color: rgb(167, 150, 150);">Careers</p><br>
+          <p style="margin-left: 500px; color: rgb(167, 150, 150);">Pricing</p>
+        </div>
+      </div>
+      <div class="t9" style="margin-top: 170px; margin-left: -380px;">
+        <h1 style="margin-left: 490px; margin-top: -80px;">Services</h1>
+        <p style="margin-left: 480px; margin-top: 20px; color:rgb(167, 150, 150);">Web Development</p><br>
+        <p style="margin-left: 480px; color: rgb(167, 150, 150);">Graphics Design</p><br>
+        <p style="margin-left: 480px; color: rgb(167, 150, 150);">Digital Marketing</p><br>
+        <p style="margin-left: 480px; color: rgb(167, 150, 150);">Ui/Ux Design</p>
+      </div>
+      <div class="t10" style="margin-top: 170px; margin-left: -380px;">
+        <h1 style="margin-left: 490px; margin-top: -80px;">Support</h1>
+        <p style="margin-left: 480px; margin-top: 20px; color:rgb(167, 150, 150);">Company</p><br>
+        <p style="margin-left: 480px; color: rgb(167, 150, 150);">Press media</p><br>
+        <p style="margin-left: 480px; color: rgb(167, 150, 150);">Our Blog</p><br>
+        <p style="margin-left: 480px; color: rgb(167, 150, 150);">Contact Us</p>
+      </div>
+      <div class="t11" style="margin-top: 170px; margin-left: -380px;">
+        <h1 style="margin-left: 490px; margin-top: -80px;">Newsletter</h1>
+        <p style="margin-left: 480px; margin-top: 20px; color:rgb(167, 150, 150);">Subscribe to receive
+          future<br>updates</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
